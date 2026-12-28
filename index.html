@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Tunke Dip-Shop</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="claude:search" content="Spaßseite im Stil eines Onlineshops für Dip-Päckchen in den Sorten Süß-Sauer und Curry. 3D-Päckchen fallen ins Bild, schütteln sich und werden beim Scrollen aufgezogen. Man füllt zum Spaß einen 3D-Karton und bekommt eine Scherz-Quittung. Kein echter Verkauf, keine Daten werden gesendet. Rot, orange und weiß, fürs Handy gemacht.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c4161c">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header id="kopf">
+  <a class="logo" href="#start"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 3h30M2 3a15 15 0 0 0 30 0"/></svg>Tunke</a>
+  <a class="zumkarton" href="#karton">Karton <b data-anzahl>0</b></a>
+</header>
+
+<main>
+<div id="buehne">
+  <i class="anker" id="start"></i><i class="anker" id="suess-sauer" style="--p:1.05"></i><i class="anker" id="curry" style="--p:2.78"></i><i class="anker" id="karton" style="--p:4.75"></i>
+  <div id="klebt">
+    <canvas id="bild" aria-hidden="true"></canvas>
+    <div id="vorn">
+      <section class="szene" id="s-start">
+        <h1>Dips im Päckchen für 50 Cent</h1>
+        <div class="los"><p>Süß-Sauer und Curry, einzeln verpackt. Ab 50 € ist der Versand gratis.</p><a class="knopf" href="#karton">Karton füllen</a></div>
+      </section>
+      <section class="szene sorte" id="s-0">
+        <h2>Süß-Sauer</h2>
+        <p>Fruchtig mit leichter Säure. Passt zu Nuggets und Frühlingsrollen.</p>
+        <div class="wahl" data-typ="0"></div>
+      </section>
+      <section class="szene sorte" id="s-1">
+        <h2>Curry</h2>
+        <p>Mild gewürzt und cremig. Passt zu Pommes und Hähnchen.</p>
+        <div class="wahl" data-typ="1"></div>
+      </section>
+      <section class="szene" id="s-karton">
+        <h2>Dein Karton</h2>
+        <div class="feld">
+          <div class="reihe"><span class="punkt rot"></span><b>Süß-Sauer</b><div class="wahl" data-typ="0"></div></div>
+          <div class="reihe"><span class="punkt"></span><b>Curry</b><div class="wahl" data-typ="1"></div></div>
+          <div class="mix"><button data-mix="10">+10 Mix</button><button data-mix="50">+50 Mix</button><button data-leer>Leeren</button></div>
+          <div class="strecke" aria-hidden="true"></div>
+          <p class="hinweis" data-hinweis aria-live="polite"></p>
+          <a class="knopf" href="#kasse"><span>Zur Kasse</span><b data-ware>0,00 €</b></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<section id="versand" class="band">
+  <div class="bogen"><svg viewBox="0 0 400 226" role="img" aria-label="Fortschritt bis zum Gratisversand"></svg><p><strong data-rest></strong><span data-restwort></span></p></div>
+  <div>
+    <h2>Was der Versand kostet</h2>
+    <div id="stufen"></div>
+  </div>
+</section>
+
+<section id="kasse" class="band">
+  <h2>Wohin damit?</h2>
+  <form id="formular" novalidate>
+    <div class="felder">
+      <p>Ein Spitzname reicht. Was du hier tippst, bleibt in deinem Browser und wird nicht gespeichert.</p>
+      <label>Name oder Spitzname<input id="f-name" name="name" autocomplete="off" maxlength="40"></label>
+      <label>Ort<input id="f-ort" name="ort" autocomplete="off" maxlength="40"></label>
+    </div>
+    <div class="rechts">
+      <div class="etikett" aria-hidden="true">
+        <div class="von"><svg viewBox="0 0 34 20"><path d="M2 3h30M2 3a15 15 0 0 0 30 0"/></svg>Tunke</div>
+        <div class="ziel"><b data-l="name"></b><span data-l="ort"></span></div>
+        <div class="unten"><span data-l="stueck"></span><span data-l="art"></span></div>
+      </div>
+      <dl id="summe"></dl>
+      <p class="fehler" id="fehler" role="alert"></p>
+      <button class="knopf" id="bestellen">Bestellen</button>
+      <p class="klein">Es gelten unsere <a href="#agb">AGB</a>. Lesen lohnt sich.</p>
+    </div>
+  </form>
+</section>
+
+<section id="fragen" class="band">
+  <h2>Kurz gefragt</h2>
+  <div class="liste">
+    <details><summary>Muss ich wirklich schütteln?</summary><p>Ja. Steht dreimal auf dem Deckel.</p></details>
+    <details><summary>Gibt es einen Mindestbestellwert?</summary><p>Nein. Ein einziges Päckchen geht auch, der Versand kostet dann aber mehr als sechsmal so viel wie der Dip.</p></details>
+    <details><summary>Was passiert mit meinen Eingaben?</summary><p>Nichts. Sie bleiben in deinem Browser und sind weg, wenn du die Seite schließt. Es gibt keine Cookies, keine Werbung und keine Besucherzählung.</p></details>
+    <details id="agb"><summary>AGB</summary><ol>
+      <li>Dieser Shop ist ein Scherz unter Freunden. Hier wird nichts verkauft, nichts berechnet und nichts verschickt.</li>
+      <li>Mit dem Klick auf „Bestellen“ kommt kein Vertrag zustande, nur eine Quittung über gar nichts.</li>
+      <li>Alle Preise und Versandkosten sind ausgedacht.</li>
+      <li>Die Seite gehört zu keinem Hersteller und keinem Restaurant.</li>
+      <li>Wer die AGB bis hier gelesen hat, darf sich einen Dip aus dem eigenen Kühlschrank nehmen.</li>
+    </ol></details>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <p class="gross">Vor dem Öffnen schütteln!</p>
+  <p>Spaßprojekt unter Freunden, kein echter Verkauf. Näheres in den <a href="#agb">AGB</a>.</p>
+  <p id="datenschutz"><b>Datenschutz:</b> Die Seite selbst sammelt keine Daten. Liegt sie auf GitHub Pages, speichert GitHub beim Aufruf die IP-Adresse aus Sicherheitsgründen. Mehr dazu steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+</footer>
+
+<dialog id="fertig" aria-labelledby="d-titel">
+  <h2 id="d-titel">Reingelegt! Den Shop gibt es nicht</h2>
+  <p>Hier ist deine Quittung über gar nichts:</p>
+  <pre id="mail"></pre>
+  <p>Es wurde nichts bestellt, nichts gesendet und nichts bezahlt.</p>
+  <div class="mix"><button id="zu" class="voll">Schade</button></div>
+</dialog>
+
+<script src="three.min.js"></script>
+<script src="fall.js"></script>
+<script src="shop.js"></script>
+<script src="szene.js"></script>
+</body>
+</html>

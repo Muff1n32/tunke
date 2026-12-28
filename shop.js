@@ -1,0 +1,105 @@
+// Spaß-Shop: Karton, Versand, Scherz-Quittung. Es wird nichts gesendet und nichts gespeichert. Alle Preise in Cent.
+const PREIS = 50, FREI = 5000, MAX = 300;
+// [bis Stück, Preis, Versandart]: Postpreise ab 1.1.2027, Gewicht mit rund 30 g pro Päckchen geschätzt
+const VERSAND = [[20, 310, 'Warensendung'], [50, 619, 'Paket bis 2 kg'], [99, 769, 'Paket bis 5 kg'], [Infinity, 0, 'Paket gratis']];
+const SORTEN = ['Süß-Sauer', 'Curry'];
+
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const euro = c => (c / 100).toLocaleString('de-DE', {minimumFractionDigits: 2}) + ' €';
+const FELDER = ['name', 'ort'];
+const feld = n => $('#f-' + n);
+
+let karton = []; // Reihenfolge der Päckchen: 0 = Süß-Sauer, 1 = Curry
+const beiKarton = []; // die 3D-Szene hört hier mit
+const zahl = t => t === undefined ? karton.length : karton.filter(x => x === t).length;
+const versandStufe = n => VERSAND.find(s => n <= s[0]);
+const rechne = () => {
+  const n = zahl(), ware = n * PREIS, versand = !n || ware >= FREI ? 0 : versandStufe(n)[1];
+  return {n, ware, versand, gesamt: ware + versand};
+};
+
+function setze(neu) {
+  karton = neu.filter(t => t === 0 || t === 1).slice(0, MAX);
+  zeige(); beiKarton.forEach(f => f());
+}
+function plus(typ) { setze([...karton, typ]); }
+function minus(typ) { const i = karton.lastIndexOf(typ); if (i >= 0) setze(karton.filter((_, k) => k !== i)); }
+function mix(n) { const start = zahl(0) > zahl(1) ? 1 : 0; setze([...karton, ...Array.from({length: n}, (_, i) => (i + start) % 2)]); }
+
+$$('.wahl').forEach(w => {
+  const t = +w.dataset.typ;
+  w.innerHTML = `<button aria-label="Ein ${SORTEN[t]} weniger">–</button><output>0</output><button aria-label="Ein ${SORTEN[t]} mehr">+</button>`;
+  w.children[0].onclick = () => minus(t);
+  w.children[2].onclick = () => plus(t);
+});
+$$('[data-mix]').forEach(b => b.onclick = () => mix(+b.dataset.mix));
+$('[data-leer]').onclick = () => setze([]);
+
+// Halbkreis vom Deckel als Anzeige: 50 Punkte, einer pro Euro
+const bogen = $('.bogen svg');
+bogen.innerHTML = Array.from({length: 50}, (_, i) => {
+  const a = Math.PI * (1 - i / 49);
+  return `<circle cx="${(200 + 188 * Math.cos(a)).toFixed(1)}" cy="${(12 + 188 * Math.sin(a)).toFixed(1)}" r="4.4"/>`;
+}).join('');
+$('#stufen').innerHTML = VERSAND.map(([bis, preis], i) => {
+  const von = i ? VERSAND[i - 1][0] + 1 : 1;
+  return `<div class="stufe" style="--w:${preis ? preis / 7.69 : 3}%"><span>${bis === Infinity ? 'ab ' + von : von + ' bis ' + bis} Päckchen</span><span>${preis ? euro(preis) : 'gratis'}</span><i></i></div>`;
+}).join('');
+
+function zeige() {
+  const r = rechne(), rest = FREI - r.ware, anteil = Math.min(1, r.ware / FREI);
+  $$('[data-anzahl]').forEach(e => e.textContent = r.n);
+  $$('.wahl').forEach(w => {
+    const n = zahl(+w.dataset.typ);
+    w.children[1].textContent = n; w.children[0].disabled = !n; w.children[2].disabled = r.n >= MAX;
+  });
+  $$('[data-mix]').forEach(b => b.disabled = r.n >= MAX);
+  $('[data-ware]').textContent = euro(r.ware);
+  $('[data-hinweis]').textContent = !r.n ? 'Noch leer. Tipp auf + oder nimm einen Mix.'
+    : r.n >= MAX ? `Mehr als ${MAX} Päckchen gehen nicht auf einmal.`
+    : rest > 0 ? `Noch ${euro(rest)} bis zum Gratisversand` : 'Der Versand ist gratis.';
+  $('.strecke').style.setProperty('--voll', Math.max(1, Math.round(anteil * 50) * 2) + '%');
+  $('.strecke').classList.toggle('leer', !r.n);
+  [...bogen.children].forEach((c, i) => c.setAttribute('fill', i < Math.round(anteil * 50) ? '#c4161c' : '#2b0b0538'));
+  $('[data-rest]').textContent = rest > 0 ? euro(rest) : 'Gratis';
+  $('[data-restwort]').textContent = rest > 0 ? 'fehlen noch bis zum Gratisversand' : 'Der Versand geht auf uns.';
+  const stufe = r.n ? VERSAND.indexOf(versandStufe(r.n)) : -1;
+  $$('.stufe').forEach((e, i) => e.classList.toggle('jetzt', i === stufe));
+  $('#summe').innerHTML = SORTEN.map((s, t) => zahl(t) ? `<dt>${zahl(t)} × ${s}</dt><dd>${euro(zahl(t) * PREIS)}</dd>` : '').join('')
+    + (r.n ? `<dt>Versand</dt><dd>${r.versand ? euro(r.versand) : 'gratis'}</dd>` : '')
+    + `<dt class="ges">Gesamt</dt><dd class="ges">${euro(r.gesamt)}</dd>`;
+  etikett();
+}
+function etikett() {
+  const v = n => feld(n).value.trim(), l = (n, t) => $(`[data-l=${n}]`).textContent = t, n = zahl();
+  l('name', v('name') || 'Dip-Fan');
+  l('ort', v('ort') || 'Irgendwo');
+  l('stueck', n + ' Päckchen'); l('art', n ? versandStufe(n)[2].replace(' gratis', '') : '');
+}
+
+// Kasse: zeigt nur eine Scherz-Quittung im Browser
+$('#formular').addEventListener('input', etikett);
+$('#formular').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = rechne();
+  $('#fehler').textContent = r.n ? '' : 'Dein Karton ist noch leer.';
+  if (!r.n) return;
+  $('#mail').textContent = `Für: ${feld('name').value.trim() || 'Dip-Fan'} aus ${feld('ort').value.trim() || 'Irgendwo'}\n\n`
+    + SORTEN.map((s, t) => zahl(t) ? `${zahl(t)} × ${s}: ${euro(zahl(t) * PREIS)}\n` : '').join('')
+    + `Versand: ${r.versand ? euro(r.versand) : 'gratis'}\nSpaßrabatt: –${euro(r.gesamt)}\n\nZu zahlen: 0,00 €`;
+  $('#fertig').showModal();
+});
+// Links auf die AGB klappen sie gleich auf
+$$('a[href="#agb"]').forEach(a => a.addEventListener('click', () => $('#agb').open = true));
+$('#zu').onclick = () => $('#fertig').close();
+
+// Karton und Eingaben überstehen nur ein Update der Vorschau in Claude
+function los(d) {
+  const k = d?.karton;
+  FELDER.forEach(n => { if (d?.felder?.[n]) feld(n).value = d.felder[n]; });
+  setze([...(k || '')].map(Number));
+}
+los();
+const hot = window.claude?.hot;
+if (hot?.snapshot) hot.snapshot(() => ({karton: karton.join(''), felder: Object.fromEntries(FELDER.map(n => [n, feld(n).value]))}));
+if (hot?.ready) hot.ready(d => { if (d && d.felder) los(d); }); else if (hot?.data?.felder) los(hot.data);
