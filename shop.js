@@ -1,4 +1,4 @@
-// Spaß-Shop: Karton, Versand, Scherz-Quittung. Beim Bestellen geht nur eine E-Mail an den Seiteninhaber. Alle Preise in Cent.
+// Spaß-Shop: Karton, Versand, Auswahl. Beim Auswählen geht nur eine E-Mail an den Seiteninhaber. Alle Preise in Cent.
 const PREIS = 50, FREI = 5000, MAX = 300;
 // [bis Stück, Preis, Versandart]: Postpreise ab 1.1.2027, Gewicht mit rund 30 g pro Päckchen geschätzt
 const VERSAND = [[20, 310, 'Warensendung'], [50, 619, 'Paket bis 2 kg'], [99, 769, 'Paket bis 5 kg'], [Infinity, 0, 'Paket gratis']];
@@ -79,21 +79,22 @@ function etikett() {
   l('stueck', n + ' Päckchen'); l('art', n ? versandStufe(n)[2].replace(' gratis', '') : '');
 }
 
-// Kasse: Scherz-Quittung im Browser und eine E-Mail an den Seiteninhaber
+// Auswahl abschicken: Übersicht im Browser und eine E-Mail an den Seiteninhaber
 let zuletzt = '';
 async function schicke(name, ort, r) {
-  const auswahl = SORTEN.map((s, t) => `${zahl(t)} × ${s}`).join(', '), post = $('#post'), neu = [name, ort, auswahl].join('|');
-  if (!MAIL_KEY) { post.textContent = 'In dieser Vorschau geht noch keine E-Mail raus.'; return; }
-  if (neu === zuletzt) return; // dieselbe Bestellung nicht doppelt schicken
-  zuletzt = neu; post.textContent = 'Die E-Mail an den Seiteninhaber wird gerade verschickt …';
+  const auswahl = SORTEN.map((s, t) => `${zahl(t)} × ${s}`).join(', '), neu = [name, ort, auswahl].join('|');
+  const sag = (titel, text) => { $('#d-titel').textContent = titel; $('#post').textContent = text; };
+  if (!MAIL_KEY) return sag('Vorschau', 'Hier geht noch keine E-Mail raus.');
+  if (neu === zuletzt) return; // dieselbe Auswahl nicht doppelt schicken
+  zuletzt = neu; sag('Einen Moment …', 'Deine Auswahl wird gerade verschickt.');
   try {
     const a = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify({access_key: MAIL_KEY, subject: `Tunke: ${name} wollte ${r.n} Dips bestellen`, from_name: 'Tunke Dip-Shop', Name: name, Ort: ort, Auswahl: auswahl, Gesamt: euro(r.gesamt)}), signal: AbortSignal.timeout?.(15000)
+      body: JSON.stringify({access_key: MAIL_KEY, subject: `Tunke: ${name} hat ${r.n} Dips ausgewählt`, from_name: 'Tunke Dip-Shop', Name: name, Ort: ort, Auswahl: auswahl, Gesamt: euro(r.gesamt)}), signal: AbortSignal.timeout?.(15000)
     });
     if (!a.ok || !(await a.json()).success) throw 0;
-    post.textContent = 'Der Seiteninhaber weiß jetzt aber Bescheid.';
-  } catch { zuletzt = ''; post.textContent = 'Die E-Mail an den Seiteninhaber ging diesmal nicht raus.'; }
+    sag('Das hat geklappt', 'Der Seiteninhaber wurde über deine Auswahl benachrichtigt.');
+  } catch { zuletzt = ''; sag('Das hat nicht geklappt', 'Der Seiteninhaber wurde nicht benachrichtigt. Versuch es gleich noch einmal.'); }
 }
 $('#formular').addEventListener('input', etikett);
 $('#formular').addEventListener('submit', e => {
@@ -104,7 +105,7 @@ $('#formular').addEventListener('submit', e => {
   const name = feld('name').value.trim() || 'Dip-Fan', ort = feld('ort').value.trim() || 'Irgendwo';
   $('#mail').textContent = `Für: ${name} aus ${ort}\n\n`
     + SORTEN.map((s, t) => zahl(t) ? `${zahl(t)} × ${s}: ${euro(zahl(t) * PREIS)}\n` : '').join('')
-    + `Versand: ${r.versand ? euro(r.versand) : 'gratis'}\nSpaßrabatt: –${euro(r.gesamt)}\n\nZu zahlen: 0,00 €`;
+    + `Versand: ${r.versand ? euro(r.versand) : 'gratis'}\nZusammen: ${euro(r.gesamt)}`;
   $('#fertig').showModal();
   schicke(name, ort, r);
 });
