@@ -5,7 +5,7 @@
 <title>Tunke Dip-Shop</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="claude:search" content="Spaßseite im Stil eines Onlineshops für Dip-Päckchen in den Sorten Süß-Sauer und Curry. 3D-Päckchen fallen ins Bild, schütteln sich und werden beim Scrollen aufgezogen. Man füllt zum Spaß einen 3D-Karton und bekommt eine Scherz-Quittung. Kein echter Verkauf, keine Daten werden gesendet. Rot, orange und weiß, fürs Handy gemacht.">
+<meta name="claude:search" content="Spaßseite im Stil eines Onlineshops für Dip-Päckchen in den Sorten Süß-Sauer und Curry. 3D-Päckchen fallen ins Bild, schütteln sich und werden beim Scrollen aufgezogen. Man füllt zum Spaß einen 3D-Karton und bekommt eine Scherz-Quittung. Kein echter Verkauf; beim Klick auf Bestellen bekommt der Seiteninhaber eine E-Mail mit Spitzname, Ort und Auswahl. Rot, orange und weiß, fürs Handy gemacht.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c4161c">
 <link rel="stylesheet" href="shop.css">
@@ -63,7 +63,7 @@
   <h2>Wohin damit?</h2>
   <form id="formular" novalidate>
     <div class="felder">
-      <p>Ein Spitzname reicht. Was du hier tippst, bleibt in deinem Browser und wird nicht gespeichert.</p>
+      <p>Ein Spitzname reicht, deine Adresse brauchen wir nicht.</p>
       <label>Name oder Spitzname<input id="f-name" name="name" autocomplete="off" maxlength="40"></label>
       <label>Ort<input id="f-ort" name="ort" autocomplete="off" maxlength="40"></label>
     </div>
@@ -76,6 +76,7 @@
       <dl id="summe"></dl>
       <p class="fehler" id="fehler" role="alert"></p>
       <button class="knopf" id="bestellen">Bestellen</button>
+      <p class="klein">Beim Bestellen bekommt der Seiteninhaber eine E-Mail mit Name, Ort und deiner Auswahl.</p>
       <p class="klein">Es gelten unsere <a href="#agb">AGB</a>. Lesen lohnt sich.</p>
     </div>
   </form>
@@ -86,7 +87,7 @@
   <div class="liste">
     <details><summary>Muss ich wirklich schütteln?</summary><p>Ja. Steht dreimal auf dem Deckel.</p></details>
     <details><summary>Gibt es einen Mindestbestellwert?</summary><p>Nein. Ein einziges Päckchen geht auch, der Versand kostet dann aber mehr als sechsmal so viel wie der Dip.</p></details>
-    <details><summary>Was passiert mit meinen Eingaben?</summary><p>Nichts. Sie bleiben in deinem Browser und sind weg, wenn du die Seite schließt. Es gibt keine Cookies, keine Werbung und keine Besucherzählung.</p></details>
+    <details><summary>Was passiert mit meinen Eingaben?</summary><p>Erst wenn du auf „Bestellen“ klickst, bekommt der Seiteninhaber eine E-Mail mit Name, Ort und deiner Auswahl. Vorher wird nichts gesendet. Es gibt keine Cookies, keine Werbung und keine Besucherzählung.</p></details>
     <details id="agb"><summary>AGB</summary><ol>
       <li>Dieser Shop ist ein Scherz unter Freunden. Hier wird nichts verkauft, nichts berechnet und nichts verschickt.</li>
       <li>Mit dem Klick auf „Bestellen“ kommt kein Vertrag zustande, nur eine Quittung über gar nichts.</li>
@@ -100,14 +101,14 @@
 <footer class="band">
   <p class="gross">Vor dem Öffnen schütteln!</p>
   <p>Spaßprojekt unter Freunden, kein echter Verkauf. Näheres in den <a href="#agb">AGB</a>.</p>
-  <p id="datenschutz"><b>Datenschutz:</b> Die Seite selbst sammelt keine Daten. Liegt sie auf GitHub Pages, speichert GitHub beim Aufruf die IP-Adresse aus Sicherheitsgründen. Mehr dazu steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+  <p id="datenschutz"><b>Datenschutz:</b> Die Seite liegt auf GitHub Pages. GitHub speichert beim Aufruf die IP-Adresse aus Sicherheitsgründen, mehr dazu in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>. Klickst du auf „Bestellen“, gehen Name, Ort und Auswahl über den Dienst <a href="https://web3forms.com/privacy">Web3Forms</a> (Server in den USA) als E-Mail an den Seiteninhaber. Der Dienst kann dabei auch IP-Adresse, Browser und Uhrzeit speichern.</p>
 </footer>
 
 <dialog id="fertig" aria-labelledby="d-titel">
   <h2 id="d-titel">Reingelegt! Den Shop gibt es nicht</h2>
   <p>Hier ist deine Quittung über gar nichts:</p>
   <pre id="mail"></pre>
-  <p>Es wurde nichts bestellt, nichts gesendet und nichts bezahlt.</p>
+  <p>Es wurde nichts bestellt und nichts bezahlt. <span id="post" role="status"></span></p>
   <div class="mix"><button id="zu" class="voll">Schade</button></div>
 </dialog>
 

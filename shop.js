@@ -1,7 +1,9 @@
-// Spaß-Shop: Karton, Versand, Scherz-Quittung. Es wird nichts gesendet und nichts gespeichert. Alle Preise in Cent.
+// Spaß-Shop: Karton, Versand, Scherz-Quittung. Beim Bestellen geht nur eine E-Mail an den Seiteninhaber. Alle Preise in Cent.
 const PREIS = 50, FREI = 5000, MAX = 300;
 // [bis Stück, Preis, Versandart]: Postpreise ab 1.1.2027, Gewicht mit rund 30 g pro Päckchen geschätzt
 const VERSAND = [[20, 310, 'Warensendung'], [50, 619, 'Paket bis 2 kg'], [99, 769, 'Paket bis 5 kg'], [Infinity, 0, 'Paket gratis']];
+// Öffentlicher Schlüssel von web3forms.com, dahinter steckt die E-Mail-Adresse des Seiteninhabers. Leer = es geht keine E-Mail raus.
+const MAIL_KEY = '47041fe3-64f4-4b34-8ef1-d29f514284d2';
 const SORTEN = ['Süß-Sauer', 'Curry'];
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -77,17 +79,34 @@ function etikett() {
   l('stueck', n + ' Päckchen'); l('art', n ? versandStufe(n)[2].replace(' gratis', '') : '');
 }
 
-// Kasse: zeigt nur eine Scherz-Quittung im Browser
+// Kasse: Scherz-Quittung im Browser und eine E-Mail an den Seiteninhaber
+let zuletzt = '';
+async function schicke(name, ort, r) {
+  const auswahl = SORTEN.map((s, t) => `${zahl(t)} × ${s}`).join(', '), post = $('#post'), neu = [name, ort, auswahl].join('|');
+  if (!MAIL_KEY) { post.textContent = 'In dieser Vorschau geht noch keine E-Mail raus.'; return; }
+  if (neu === zuletzt) return; // dieselbe Bestellung nicht doppelt schicken
+  zuletzt = neu; post.textContent = '';
+  try {
+    const a = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      body: JSON.stringify({access_key: MAIL_KEY, subject: `Tunke: ${name} wollte ${r.n} Dips bestellen`, from_name: 'Tunke Dip-Shop', Name: name, Ort: ort, Auswahl: auswahl, Gesamt: euro(r.gesamt)})
+    });
+    if (!a.ok || !(await a.json()).success) throw 0;
+    post.textContent = 'Der Seiteninhaber weiß jetzt aber Bescheid.';
+  } catch { zuletzt = ''; post.textContent = 'Die E-Mail an den Seiteninhaber ging diesmal nicht raus.'; }
+}
 $('#formular').addEventListener('input', etikett);
 $('#formular').addEventListener('submit', e => {
   e.preventDefault();
   const r = rechne();
   $('#fehler').textContent = r.n ? '' : 'Dein Karton ist noch leer.';
   if (!r.n) return;
-  $('#mail').textContent = `Für: ${feld('name').value.trim() || 'Dip-Fan'} aus ${feld('ort').value.trim() || 'Irgendwo'}\n\n`
+  const name = feld('name').value.trim() || 'Dip-Fan', ort = feld('ort').value.trim() || 'Irgendwo';
+  $('#mail').textContent = `Für: ${name} aus ${ort}\n\n`
     + SORTEN.map((s, t) => zahl(t) ? `${zahl(t)} × ${s}: ${euro(zahl(t) * PREIS)}\n` : '').join('')
     + `Versand: ${r.versand ? euro(r.versand) : 'gratis'}\nSpaßrabatt: –${euro(r.gesamt)}\n\nZu zahlen: 0,00 €`;
   $('#fertig').showModal();
+  schicke(name, ort, r);
 });
 // Links auf die AGB klappen sie gleich auf
 $$('a[href="#agb"]').forEach(a => a.addEventListener('click', () => $('#agb').open = true));

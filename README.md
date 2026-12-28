@@ -1,6 +1,6 @@
 # Tunke
 
-Ein Dip-Shop, den es nicht gibt. Spaßprojekt unter Freunden: Hier wird nichts verkauft, nichts gesendet und nichts gespeichert.
+Ein Dip-Shop, den es nicht gibt. Spaßprojekt unter Freunden: Hier wird nichts verkauft. Beim Bestellen bekommt nur der Seiteninhaber eine E-Mail.
 
 - `index.html`, `shop.css`: Seite und Aussehen
 - `shop.js`: Karton, Versand und Quittung
