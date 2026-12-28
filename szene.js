@@ -202,7 +202,7 @@ function groesse() {
   if (r) { r.setPixelRatio(Math.min(devicePixelRatio || 1, B < 700 ? 2 : 1.75)); r.setSize(B, H, false); }
   kamera.aspect = B / H; kamera.updateProjectionMatrix();
   const sh = $('#vorn').clientHeight / H; // sichtbarer Teil, wenn die Handy-Leiste da ist
-  stelle(sicht.start, quer ? Math.max(13.4, 19 * H / B) : Math.max(17, (H / B < 1.85 ? 12.6 : 10.6) * H / B), quer ? .7 : .5, quer ? .68 : (H / B < 1.85 ? .655 : .65) * sh);
+  stelle(sicht.start, quer ? Math.max(13.4, 19 * H / B) : Math.max(17, (H / B < 1.85 ? 12.6 : 10.6) * H / B), quer ? .7 : .5, quer ? .68 : (H / B < 1.85 ? .7 : .69) * sh);
   const oben = 64 + Math.min(B * .12, H * .08), unten = H * sh - $('#s-karton .feld').offsetHeight - 24;
   nahtKiste = quer ? .24 : (oben + 10) / H;
   if (quer) stelle(sicht.kiste, Math.max(20.5, 34 * H / B), .31, .63);
