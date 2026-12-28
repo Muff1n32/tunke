@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Tunke Dip-Shop</title>
+<title>Tunke Papierkarten</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="claude:search" content="Spaßseite im Stil eines Onlineshops für Dip-Päckchen in den Sorten Süß-Sauer und Curry. 3D-Päckchen fallen ins Bild, schütteln sich und werden beim Scrollen aufgezogen. Man füllt zum Spaß einen 3D-Karton und schickt seine Auswahl ab. Kein echter Verkauf; beim Klick auf Auswählen bekommt der Seiteninhaber eine E-Mail mit Spitzname, Ort und Auswahl. Rot, orange und weiß, fürs Handy gemacht.">
+<meta name="claude:search" content="Spaßseite für kleine Papierkarten im Dip-Look, Süß-Sauer und Curry. Es sind Papierkarten, keine Soße. 3D-Päckchen fallen ins Bild, schütteln sich und werden beim Scrollen aufgezogen. Man füllt einen 3D-Karton und schickt seine Auswahl per E-Mail an den Seiteninhaber. Auswählen ist kein Kauf. Rot, orange und weiß, fürs Handy gemacht.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c4161c">
-<link rel="stylesheet" href="shop.css?v=55b0ad6c">
+<link rel="stylesheet" href="shop.css?v=a7ca02fa">
 </head>
 <body>
 <header id="kopf">
@@ -23,22 +23,25 @@
     <canvas id="bild" aria-hidden="true"></canvas>
     <div id="vorn">
       <section class="szene" id="s-start">
-        <h1>Dips im Päckchen für 50 Cent</h1>
-        <div class="los"><p>Süß-Sauer und Curry, einzeln verpackt. Ab 50 € ist der Versand gratis.</p></div>
+        <h1>Dip-Karten aus Papier für 50 Cent</h1>
+        <div class="los"><p><strong class="papier">Papierkarte, keine Soße</strong>Die 3D-Päckchen sind nur Deko. Ab 50 € ist der Versand gratis.</p></div>
       </section>
       <section class="szene sorte" id="s-0">
         <h2>Süß-Sauer</h2>
-        <p>Fruchtig mit leichter Säure. Passt zu Nuggets und Frühlingsrollen.</p>
+        <strong class="papier">Papierkarte, keine Soße</strong>
+        <p>Du bekommst eine kleine Karte aus Papier. Die Soße im Bild ist nur Deko.</p>
         <div class="wahl" data-typ="0"></div>
       </section>
       <section class="szene sorte" id="s-1">
         <h2>Curry</h2>
-        <p>Mild gewürzt und cremig. Passt zu Pommes und Hähnchen.</p>
+        <strong class="papier">Papierkarte, keine Soße</strong>
+        <p>Auch hier: eine kleine Karte aus Papier. Die Soße im Bild ist nur Deko.</p>
         <div class="wahl" data-typ="1"></div>
       </section>
       <section class="szene" id="s-karton">
         <h2>Dein Karton</h2>
         <div class="feld">
+          <strong class="papier">Papierkarten, keine Soße</strong>
           <div class="reihe"><span class="punkt rot"></span><b>Süß-Sauer</b><div class="wahl" data-typ="0"></div></div>
           <div class="reihe"><span class="punkt"></span><b>Curry</b><div class="wahl" data-typ="1"></div></div>
           <div class="mix"><button data-mix="10">+10 Mix</button><button data-mix="50">+50 Mix</button><button data-leer>Leeren</button></div>
@@ -75,8 +78,9 @@
       </div>
       <dl id="summe"></dl>
       <p class="fehler" id="fehler" role="alert"></p>
+      <div class="achtung"><strong>Papierkarte, keine Soße</strong>Du wählst kleine Karten aus Papier aus. Da ist nichts zu essen drin.</div>
       <button class="knopf" id="bestellen">Auswählen</button>
-      <p class="klein">Auswählen ist kein Kauf. Der Seiteninhaber bekommt nur eine E-Mail mit Name, Ort und deiner Auswahl.</p>
+      <p class="klein">Auswählen ist kein Kauf. Der Seiteninhaber bekommt nur eine E-Mail mit Name, Ort und deinen Karten.</p>
       <p class="klein">Es gelten unsere <a href="#agb">AGB</a>. Lesen lohnt sich.</p>
     </div>
   </form>
@@ -85,22 +89,22 @@
 <section id="fragen" class="band">
   <h2>Kurz gefragt</h2>
   <div class="liste">
-    <details><summary>Muss ich wirklich schütteln?</summary><p>Ja. Steht dreimal auf dem Deckel.</p></details>
-    <details><summary>Gibt es eine Mindestmenge?</summary><p>Nein. Ein einziges Päckchen geht auch, der Versand kostet dann aber mehr als sechsmal so viel wie der Dip.</p></details>
+    <details open><summary>Ist da Soße drin?</summary><p>Nein. Es sind kleine Karten aus Papier. Die Soßenpäckchen auf dieser Seite sind nur Deko.</p></details>
+    <details><summary>Gibt es eine Mindestmenge?</summary><p>Nein. Eine einzige Karte geht auch, der Versand kostet dann aber mehr als sechsmal so viel wie die Karte.</p></details>
     <details><summary>Was passiert mit meinen Eingaben?</summary><p>Erst wenn du auf „Auswählen“ klickst, bekommt der Seiteninhaber eine E-Mail mit Name, Ort und deiner Auswahl. Vorher wird nichts gesendet. Es gibt keine Cookies, keine Werbung und keine Besucherzählung.</p></details>
     <details id="agb"><summary>AGB</summary><ol>
-      <li>Dieser Shop ist ein Scherz unter Freunden. Hier wird nichts verkauft, nichts berechnet und nichts verschickt.</li>
+      <li><b>Es geht um kleine Karten aus Papier.</b> Es ist keine Soße dabei, und nichts davon ist essbar.</li>
       <li>Auswählen ist nicht Kaufen. Mit dem Klick auf „Auswählen“ kommt kein Vertrag zustande, der Seiteninhaber erfährt nur, was du ausgesucht hast.</li>
-      <li>Alle Preise und Versandkosten sind ausgedacht.</li>
+      <li>Verkauft wird nur, was du danach ausdrücklich mit dem Seiteninhaber vereinbarst. Ohne dein Ja musst du nichts bezahlen.</li>
       <li>Die Seite gehört zu keinem Hersteller und keinem Restaurant.</li>
-      <li>Wer die AGB bis hier gelesen hat, darf sich einen Dip aus dem eigenen Kühlschrank nehmen.</li>
+      <li>Echte Soße gibt es nur in deinem eigenen Kühlschrank.</li>
     </ol></details>
   </div>
 </section>
 </main>
 <footer class="band">
-  <p class="gross">Vor dem Öffnen schütteln!</p>
-  <p>Spaßprojekt unter Freunden, kein echter Verkauf. Näheres in den <a href="#agb">AGB</a>.</p>
+  <p class="gross">Papierkarte, keine Soße</p>
+  <p>Spaßprojekt unter Freunden. Auswählen ist kein Kauf. Näheres in den <a href="#agb">AGB</a>.</p>
   <p id="datenschutz"><b>Datenschutz:</b> Die Seite liegt auf GitHub Pages. GitHub speichert beim Aufruf die IP-Adresse aus Sicherheitsgründen, mehr dazu in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>. Klickst du auf „Auswählen“, gehen Name, Ort und Auswahl über den Dienst <a href="https://web3forms.com/privacy">Web3Forms</a> (Server in den USA) als E-Mail an den Seiteninhaber. Der Dienst kann dabei auch IP-Adresse, Browser und Uhrzeit speichern.</p>
 </footer>
 
@@ -108,13 +112,14 @@
   <h2 id="d-titel"></h2>
   <p id="post" role="status"></p>
   <pre id="mail"></pre>
-  <p>Das ist nur eine Auswahl und kein Kauf. Du musst nichts bezahlen.</p>
+  <p><strong class="papier">Papierkarten, keine Soße</strong></p>
+  <p>Das ist nur eine Auswahl und kein Kauf. Dafür musst du nichts bezahlen.</p>
   <div class="mix"><button id="zu" class="voll">Alles klar</button></div>
 </dialog>
 
 <script src="three.min.js?v=ccabb6c3"></script>
 <script src="fall.js?v=887cb6e4"></script>
-<script src="shop.js?v=811fbb3e"></script>
+<script src="shop.js?v=4643335a"></script>
 <script src="szene.js?v=6fb8d02d"></script>
 </body>
 </html>

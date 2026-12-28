@@ -45,7 +45,7 @@ bogen.innerHTML = Array.from({length: 50}, (_, i) => {
 }).join('');
 $('#stufen').innerHTML = VERSAND.map(([bis, preis], i) => {
   const von = i ? VERSAND[i - 1][0] + 1 : 1;
-  return `<div class="stufe" style="--w:${preis ? preis / 7.69 : 3}%"><span>${bis === Infinity ? 'ab ' + von : von + ' bis ' + bis} Päckchen</span><span>${preis ? euro(preis) : 'gratis'}</span><i></i></div>`;
+  return `<div class="stufe" style="--w:${preis ? preis / 7.69 : 3}%"><span>${bis === Infinity ? 'ab ' + von : von + ' bis ' + bis} Karten</span><span>${preis ? euro(preis) : 'gratis'}</span><i></i></div>`;
 }).join('');
 
 function zeige() {
@@ -58,7 +58,7 @@ function zeige() {
   $$('[data-mix]').forEach(b => b.disabled = r.n >= MAX);
   $('[data-ware]').textContent = euro(r.ware);
   $('[data-hinweis]').textContent = !r.n ? 'Noch leer. Tipp auf + oder nimm einen Mix.'
-    : r.n >= MAX ? `Mehr als ${MAX} Päckchen gehen nicht auf einmal.`
+    : r.n >= MAX ? `Mehr als ${MAX} Karten gehen nicht auf einmal.`
     : rest > 0 ? `Noch ${euro(rest)} bis zum Gratisversand` : 'Der Versand ist gratis.';
   $('.strecke').style.setProperty('--voll', Math.max(1, Math.round(anteil * 50) * 2) + '%');
   $('.strecke').classList.toggle('leer', !r.n);
@@ -67,7 +67,7 @@ function zeige() {
   $('[data-restwort]').textContent = rest > 0 ? 'fehlen noch bis zum Gratisversand' : 'Der Versand geht auf uns.';
   const stufe = r.n ? VERSAND.indexOf(versandStufe(r.n)) : -1;
   $$('.stufe').forEach((e, i) => e.classList.toggle('jetzt', i === stufe));
-  $('#summe').innerHTML = SORTEN.map((s, t) => zahl(t) ? `<dt>${zahl(t)} × ${s}</dt><dd>${euro(zahl(t) * PREIS)}</dd>` : '').join('')
+  $('#summe').innerHTML = SORTEN.map((s, t) => zahl(t) ? `<dt>${zahl(t)} × Papierkarte ${s}</dt><dd>${euro(zahl(t) * PREIS)}</dd>` : '').join('')
     + (r.n ? `<dt>Versand</dt><dd>${r.versand ? euro(r.versand) : 'gratis'}</dd>` : '')
     + `<dt class="ges">Gesamt</dt><dd class="ges">${euro(r.gesamt)}</dd>`;
   etikett();
@@ -76,13 +76,13 @@ function etikett() {
   const v = n => feld(n).value.trim(), l = (n, t) => $(`[data-l=${n}]`).textContent = t, n = zahl();
   l('name', v('name') || 'Dip-Fan');
   l('ort', v('ort') || 'Irgendwo');
-  l('stueck', n + ' Päckchen'); l('art', n ? versandStufe(n)[2].replace(' gratis', '') : '');
+  l('stueck', n + (n === 1 ? ' Papierkarte' : ' Papierkarten')); l('art', n ? versandStufe(n)[2].replace(' gratis', '') : '');
 }
 
 // Auswahl abschicken: Übersicht im Browser und eine E-Mail an den Seiteninhaber
 let zuletzt = '';
 async function schicke(name, ort, r) {
-  const auswahl = SORTEN.map((s, t) => `${zahl(t)} × ${s}`).join(', '), neu = [name, ort, auswahl].join('|');
+  const auswahl = SORTEN.map((s, t) => `${zahl(t)} × Papierkarte ${s}`).join(', '), neu = [name, ort, auswahl].join('|');
   const sag = (titel, text) => { $('#d-titel').textContent = titel; $('#post').textContent = text; };
   if (!MAIL_KEY) return sag('Vorschau', 'Hier geht noch keine E-Mail raus.');
   if (neu === zuletzt) return; // dieselbe Auswahl nicht doppelt schicken
@@ -90,7 +90,7 @@ async function schicke(name, ort, r) {
   try {
     const a = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify({access_key: MAIL_KEY, subject: `Tunke: ${name} hat ${r.n} Dips ausgewählt`, from_name: 'Tunke Dip-Shop', Name: name, Ort: ort, Auswahl: auswahl, Gesamt: euro(r.gesamt)}), signal: AbortSignal.timeout?.(15000)
+      body: JSON.stringify({access_key: MAIL_KEY, subject: `Tunke: ${name} hat ${r.n} ${r.n === 1 ? 'Papierkarte' : 'Papierkarten'} ausgewählt`, from_name: 'Tunke Papierkarten', Name: name, Ort: ort, Auswahl: auswahl, Gesamt: euro(r.gesamt), Hinweis: 'Papierkarten, keine Soße. Nur eine Auswahl, noch kein Kauf.'}), signal: AbortSignal.timeout?.(15000)
     });
     if (!a.ok || !(await a.json()).success) throw 0;
     sag('Das hat geklappt', 'Der Seiteninhaber wurde über deine Auswahl benachrichtigt.');
@@ -104,7 +104,7 @@ $('#formular').addEventListener('submit', e => {
   if (!r.n) return;
   const name = feld('name').value.trim() || 'Dip-Fan', ort = feld('ort').value.trim() || 'Irgendwo';
   $('#mail').textContent = `Für: ${name} aus ${ort}\n\n`
-    + SORTEN.map((s, t) => zahl(t) ? `${zahl(t)} × ${s}: ${euro(zahl(t) * PREIS)}\n` : '').join('')
+    + SORTEN.map((s, t) => zahl(t) ? `${zahl(t)} × Papierkarte ${s}: ${euro(zahl(t) * PREIS)}\n` : '').join('')
     + `Versand: ${r.versand ? euro(r.versand) : 'gratis'}\nZusammen: ${euro(r.gesamt)}`;
   $('#fertig').showModal();
   schicke(name, ort, r);
