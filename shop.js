@@ -85,11 +85,11 @@ async function schicke(name, ort, r) {
   const auswahl = SORTEN.map((s, t) => `${zahl(t)} × ${s}`).join(', '), post = $('#post'), neu = [name, ort, auswahl].join('|');
   if (!MAIL_KEY) { post.textContent = 'In dieser Vorschau geht noch keine E-Mail raus.'; return; }
   if (neu === zuletzt) return; // dieselbe Bestellung nicht doppelt schicken
-  zuletzt = neu; post.textContent = '';
+  zuletzt = neu; post.textContent = 'Die E-Mail an den Seiteninhaber wird gerade verschickt …';
   try {
     const a = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify({access_key: MAIL_KEY, subject: `Tunke: ${name} wollte ${r.n} Dips bestellen`, from_name: 'Tunke Dip-Shop', Name: name, Ort: ort, Auswahl: auswahl, Gesamt: euro(r.gesamt)})
+      body: JSON.stringify({access_key: MAIL_KEY, subject: `Tunke: ${name} wollte ${r.n} Dips bestellen`, from_name: 'Tunke Dip-Shop', Name: name, Ort: ort, Auswahl: auswahl, Gesamt: euro(r.gesamt)}), signal: AbortSignal.timeout?.(15000)
     });
     if (!a.ok || !(await a.json()).success) throw 0;
     post.textContent = 'Der Seiteninhaber weiß jetzt aber Bescheid.';
